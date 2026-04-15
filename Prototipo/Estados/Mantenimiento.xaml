@@ -1,0 +1,58 @@
+﻿<Window x:Class="Prototipo.Estados.Mantenimiento"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Mantenimiento" Height="450" Width="500"
+        Background="#1e1e2f"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        ResizeMode="NoResize">
+    <Border CornerRadius="10" BorderThickness="1" Margin="10">
+        <Border.BorderBrush>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="Purple" Offset="0"/>
+                <GradientStop Color="Blue" Offset="0.5"/>
+                <GradientStop Color="Purple" Offset="1"/>
+            </LinearGradientBrush>
+        </Border.BorderBrush>
+
+        <Grid Margin="15">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Image Source="C:\Users\CODETA01\source\repos\jyp1\Prototipo\logojp.png" Height="50" Margin="10,-9,388,0"
+       VerticalAlignment="Top"/>
+
+            <TextBlock Text="Mantenimiento del Sistema" FontSize="20" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+
+            <!-- Barra superior con botones -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,10">
+                <Button Content="▁" Width="30" Height="30"
+            Background="Transparent" BorderBrush="Transparent"
+            Foreground="White" FontSize="14"
+            Click="BtnPeque_Click" Cursor="Hand"/>
+                <Button Content="✖" Width="30" Height="30"
+            Background="Transparent" BorderBrush="Transparent"
+            Foreground="White" FontSize="14"
+            Click="BtnCerrar_click" Cursor="Hand"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="1" Orientation="Vertical" Margin="0,0,0,10">
+                <TextBlock x:Name="ProximaLimpiezaTxt" Text="Próxima limpieza interna: --/--/----" FontSize="16" Foreground="White" Margin="0,0,0,5"/>
+                <TextBlock x:Name="UltimoMantenimientoTxt" Text="Fecha último mantenimiento técnico: --/--/----" FontSize="16" Foreground="White"/>
+            </StackPanel>
+
+            <GroupBox Header="Historial de intervenciones por máquina" Foreground="White" Grid.Row="2" Margin="0,0,0,10">
+                <ListBox x:Name="HistorialList" Background="#222" Foreground="White" BorderBrush="Gray" Height="200"/>
+            </GroupBox>
+
+            <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" >
+                <TextBox x:Name="NuevaIntervencionText" Width="320" Height="30" FontSize="14" Margin="0,0,10,0" VerticalContentAlignment="Center" />
+                <Button Content="Agregar" Width="80" Height="30" Click="AgregarIntervencion_Click" Background="#FF730973" Foreground="White" Cursor="Hand"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>
